@@ -33,7 +33,7 @@ export const timelineData: timeline[] = [
     description:
       "Built a new data service for podcasts, and an AI agent that works with other internal services.",
     logo: "/logos/amazon-music.png",
-    is_exp: "https://www.amazon.jobs/",
+    is_exp: "https://music.amazon.com/",
   },
   {
     title: "swe intern @ equus compute solutions",

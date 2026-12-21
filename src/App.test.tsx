@@ -16,7 +16,7 @@ const roles = [
     when: "2026",
     title: "sde intern @ amazon music",
     meta: "Sept 2026 – Dec 2026 · Culver City, CA",
-    link: "https://www.amazon.jobs/",
+    link: "https://music.amazon.com/",
     says: "Built a new data service for podcasts, and an AI agent that works with other internal services.",
   },
   {
