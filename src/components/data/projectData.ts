@@ -10,7 +10,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "auther.",
+    title: "auther",
     logo: "/logos/auther500.png",
     link: "https://devpost.com/software/auther",
     event: "VenusHacks 2025",

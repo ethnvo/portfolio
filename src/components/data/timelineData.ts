@@ -43,7 +43,7 @@ export const timelineData: timeline[] = [
     date: "June 2026 - Sept 2026",
     description:
       "Built a fault-tolerant pipeline for hardware test logs, running across thousands of machines.",
-    logo: "/logos/equus.jpeg",
+    logo: "/logos/equus.png",
     is_exp: null,
   },
   {

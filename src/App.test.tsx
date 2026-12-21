@@ -37,7 +37,7 @@ const roles = [
 
 const work = [
   {
-    title: "auther.",
+    title: "auther",
     event: "VenusHacks 2025",
     award: "1st · Best Female Empowerment",
     stack: "React, Next.js, Typescript, Django, Python, TailwindCSS",
