@@ -48,18 +48,21 @@ const press = () =>
   fireEvent.click(screen.getByRole("button", { name: "download as png" }));
 
 describe("the banner", () => {
-  it("carries the name, the site, the role and what's happening now", () => {
+  it("carries the name, the role and what's being built, with its logo", () => {
     render(<Banner />);
     const banner = document.getElementById("banner");
-    const lines = Array.from(banner?.children ?? [], (el) => el.textContent)
-      .filter(Boolean);
+    const lines = Array.from(banner?.children ?? [], (el) =>
+      (el.textContent ?? "").replace(/\s+/g, " ").trim()
+    );
     expect(lines).toEqual([
       "i'm",
       "ethan vo",
-      "ethanvo.dev",
       "fullstack & mobile engineer",
-      "now · building onda",
+      "currently building onda",
     ]);
+    expect(banner?.querySelector("img")?.getAttribute("src")).toBe(
+      "/logos/onda.png"
+    );
   });
 
   // LinkedIn's cover size, and the same mist picture whichever theme the page is in.
