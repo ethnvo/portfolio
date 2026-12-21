@@ -6,39 +6,40 @@ import App from "./App";
 // fail when a role, a project or a link goes missing from the data files.
 const roles = [
   {
-    when: "2026",
     title: "SDE Intern at Amazon Music",
     meta: "Sep 2026 – Dec 2026 · Culver City, CA",
     link: "https://music.amazon.com/",
     says: "Built a new data service for podcasts, and an AI agent that works with other internal services.",
   },
   {
-    when: "2026",
     title: "SWE Intern at Equus Compute Solutions",
     meta: "Jun 2026 – Sep 2026 · Industry, CA",
     link: null,
     says: "Built a fault-tolerant pipeline for hardware test logs, running across thousands of machines.",
   },
   {
-    when: "now",
     title: "Founder at onda",
     meta: "Mar 2026 – Present · Irvine, CA",
     link: null,
     says: "Leading a 9-person team building onda, an app for finding and joining spontaneous meetups nearby.",
   },
   {
-    when: "2025",
     title: "SWE Intern at koderAI",
     meta: "Jun 2025 – Sep 2025 · Irvine, CA",
     link: "https://koder.com/",
     says: "Built backend services for AI logging and prompt workflows, and an automated Android build pipeline.",
   },
   {
-    when: "2025",
-    title: "Plus1 at LA Hacks",
-    meta: "Apr 2025 · Los Angeles, CA",
-    link: "https://devpost.com/software/plus1-ypledt",
-    says: "A weekend hackathon build that became the first version of onda.",
+    title: "4 hackathons",
+    meta: "Apr 2025 – May 2025",
+    link: null,
+    says: "Weekend builds, each finished in a day or two. Plus1 became the first version of onda.",
+  },
+  {
+    title: "B.S. Software Engineering at UC Irvine",
+    meta: "Sep 2023 – Jun 2027 · Irvine, CA",
+    link: null,
+    says: "",
   },
 ];
 
@@ -60,6 +61,15 @@ const work = [
     link: "https://devpost.com/software/awspeak",
     picture: "/logos/awspeak.jpeg",
     says: "AI mock interviews tailored to a job description, with voice-driven sessions and detailed feedback.",
+  },
+  {
+    title: "Plus1 (Flutter MVP)",
+    event: "LAHacks 2025",
+    award: null,
+    stack: "Flutter, Dart, Google Firebase",
+    link: "https://devpost.com/software/plus1-ypledt",
+    picture: "/logos/plus1.svg",
+    says: "The original MVP of onda: find or start real-time meetups, like study sessions or lunch hangouts.",
   },
   {
     title: "AutoFeeder",
@@ -119,7 +129,7 @@ describe("the page", () => {
     expect(
       screen.getByRole("heading", { level: 2, name: "projects" })
     ).toBeTruthy();
-    expect(screen.queryByRole("heading", { name: /hackathons/i })).toBeNull();
+    expect(screen.queryByRole("heading", { level: 2, name: /hackathons/i })).toBeNull();
     expect(screen.queryByRole("link", { name: /hackathons/i })).toBeNull();
     expect(document.getElementById("hackathons")).toBeNull();
   });
@@ -140,28 +150,23 @@ describe("the page", () => {
     }
   });
 
-  it("lists every role with when, where and what, newest start first", () => {
+  it("lists every entry with when, where and what, newest start first", () => {
     render(<App />);
-    const [nowRow, ...rows] = within(
+    const rows = within(
       screen.getByRole("list", { name: "timeline" })
-    ).getAllByRole("listitem");
-
-    // The top of the rail is today: a "now" row with no role of its own.
-    expect(within(nowRow).queryByRole("heading")).toBeNull();
-    expect(within(nowRow).getByText("now")).toBeTruthy();
-
+    ).getAllByRole("listitem", { name: (_, el) => el.parentElement?.getAttribute("aria-labelledby") === "timeline" });
     expect(
       rows.map((row) => text(within(row).getByRole("heading", { level: 3 })))
     ).toEqual(roles.map((role) => role.title));
 
     roles.forEach((role, i) => {
       const row = within(rows[i]);
-      // A current role says how long it has run; nothing else says "now".
-      expect(row.queryByText("now"), role.title).toBeNull();
-      if (role.when === "now") expect(text(rows[i])).toMatch(/\d+ months?/);
+      // Only the current role is marked "now".
+      if (role.title === "Founder at onda") expect(row.getByText("now")).toBeTruthy();
+      else expect(row.queryByText("now"), role.title).toBeNull();
       expect(text(rows[i]), role.title).toContain(role.meta);
       expect(text(rows[i]), role.title).toContain(role.says);
-      const link = row.queryByRole("link");
+      const link = within(rows[i].querySelector("h3")!).queryByRole("link");
       expect(link?.getAttribute("href") ?? null, role.title).toBe(role.link);
       if (link) {
         expect(link.getAttribute("target")).toBe("_blank");
@@ -170,24 +175,55 @@ describe("the page", () => {
     });
   });
 
-  it("runs onda's rail past the internships it overlapped, dashed back to Plus1", () => {
+  it("names the hackathons, with Plus1 as the start of onda", () => {
     render(<App />);
-    const rows = within(
-      screen.getByRole("list", { name: "timeline" })
-    ).getAllByRole("listitem");
-    const rails = rows.map((row) =>
-      [...row.querySelectorAll(".ln")].map((ln) =>
-        [...ln.classList].filter((c) => c !== "ln").join(" ")
-      )
-    );
-    expect(rails).toEqual([
-      ["ln-onda ln-down"], // now
-      ["ln-onda ln-full", "ln-work ln-down"], // Amazon
-      ["ln-onda ln-full", "ln-work ln-up"], // Equus, straight into Amazon
-      ["ln-onda ln-up", "ln-onda ln-down ln-dashed"], // onda
-      ["ln-onda ln-full ln-dashed"], // koderAI: not joined to Equus
-      ["ln-onda ln-up ln-dashed"], // Plus1
+    const row = document.getElementById("tl-hacks")!;
+    const names = [...row.querySelectorAll(".hacks li")].map((li) => text(li));
+    expect(names).toEqual([
+      "Plus1LA Hacks · became onda",
+      "autherVenusHacks · 1st · Best Female Empowerment",
+      "AWSpeakAWS CloudHacks · Top 5 Finalist",
+      "AutoFeederBitHacks",
     ]);
+    for (const a of row.querySelectorAll(".hacks a")) {
+      expect(a.getAttribute("target")).toBe("_blank");
+      expect(a.getAttribute("rel")).toBe("noopener noreferrer");
+    }
+  });
+
+  it("draws a month grid: school every year, building and work only when there was any", () => {
+    render(<App />);
+    const grid = screen.getByRole("group", { name: "timeline by month" });
+    const years = [...grid.querySelectorAll(".tl-yr:not(.tl-head)")].map((yr) => [
+      yr.querySelector(".tl-yr-n")!.textContent,
+      [...yr.querySelectorAll(".tl-rn")].map((rn) => rn.textContent),
+    ]);
+    expect(years).toEqual([
+      ["2023", ["school"]],
+      ["2024", ["school"]],
+      ["2025", ["school", "building", "work"]],
+      ["2026", ["school", "building", "work"]],
+      ["2027", ["school"]],
+    ]);
+    // No squares before school started or after it ends.
+    const first = grid.querySelectorAll(".tl-yr:not(.tl-head)")[0];
+    expect(first.querySelectorAll(".sq-e")).toHaveLength(4);
+    const lastYear = grid.querySelectorAll(".tl-yr:not(.tl-head)")[4];
+    expect(lastYear.querySelectorAll(".sq-e")).toHaveLength(6);
+  });
+
+  it("picks an entry when its block is tapped, and lets it go on a second tap", async () => {
+    render(<App />);
+    const grid = screen.getByRole("group", { name: "timeline by month" });
+    const equus = within(grid).getByRole("button", { name: /^SWE Intern at Equus/ });
+    expect(equus.getAttribute("aria-controls")).toBe("tl-equus");
+    await act(async () => equus.click());
+    expect(equus.getAttribute("aria-pressed")).toBe("true");
+    expect(document.getElementById("tl-equus")!.className).toContain("is-on");
+    expect(grid.className).toContain("picking");
+    await act(async () => equus.click());
+    expect(equus.getAttribute("aria-pressed")).toBe("false");
+    expect(grid.className).not.toContain("picking");
   });
 
   it("shows every project with its picture, event, award and write-up, and no tech stack", () => {

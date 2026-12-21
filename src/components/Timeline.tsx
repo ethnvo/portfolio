@@ -1,125 +1,187 @@
+import { useState, type CSSProperties } from "react";
 import OutLink from "./OutLink";
 import SectionHead from "./SectionHead";
 import {
-  monthLabel,
-  runLength,
-  span,
+  LANES,
+  MONTHS,
+  at,
+  spans,
+  thisMonth,
   timelineData,
-  type timeline,
+  type Span,
 } from "./data/timelineData";
 
-type Lane = timeline["lane"];
-type Row = { lane: Lane; entry: timeline | null }; // entry null: the "now" row
-type Piece = { lane: Lane; part: "up" | "down" | "full"; dashed: boolean };
+const byId = new Map(timelineData.map((entry) => [entry.id, entry]));
+const range = (from: number, to: number) =>
+  Array.from({ length: to - from + 1 }, (_, i) => from + i);
 
-// Class names written out in full, so Tailwind keeps their styles.
-const LINE = { onda: "ln-onda", work: "ln-work" } as const;
-const PART = { up: "ln-up", down: "ln-down", full: "ln-full" } as const;
-const NODE = { onda: "nd-onda", work: "nd-work" } as const;
-
-// Two rails, newest start first: onda's own, and one for everything else.
-// A rail joins two rows on the same lane when the lower one runs straight
-// into the upper one (or into "now"); it is dashed back to a row that only
-// led to onda. Rows on the other lane between them let it run past.
-const joins = (upper: Row, lower: Row): boolean | "dashed" => {
-  if (!lower.entry) return false;
-  if (lower.entry.seed) return "dashed";
-  if (!upper.entry) return lower.entry.active;
-  const [, end] = span(lower.entry.date);
-  const [start] = span(upper.entry.date);
-  return end !== null && end === start;
-};
-
-const railPieces = (rows: Row[]): Piece[][] => {
-  const pieces: Piece[][] = rows.map(() => []);
-  (["onda", "work"] as Lane[]).forEach((lane) => {
-    const on = rows.flatMap((row, i) => (row.lane === lane ? [i] : []));
-    on.slice(1).forEach((j, n) => {
-      const i = on[n];
-      const how = joins(rows[i], rows[j]);
-      if (!how) return;
-      const dashed = how === "dashed";
-      pieces[i].push({ lane, part: "down", dashed });
-      for (let k = i + 1; k < j; k++) pieces[k].push({ lane, part: "full", dashed });
-      pieces[j].push({ lane, part: "up", dashed });
-    });
-  });
-  return pieces;
-};
-
+// A month grid of what was going on, then every entry written out. Tapping
+// a block picks its entry in the list below and scrolls to it.
 const Timeline = ({ today = new Date() }: { today?: Date }) => {
-  const current = timelineData.find((entry) => entry.active);
-  const rows: Row[] = [
-    ...(current ? [{ lane: current.lane, entry: null }] : []),
-    ...timelineData.map((entry) => ({ lane: entry.lane, entry })),
-  ];
-  const pieces = railPieces(rows);
+  const [picked, setPicked] = useState<string | null>(null);
+  const all = spans(timelineData, today);
+  const now = thisMonth(today);
+  const first = Math.min(...all.map((s) => at(s.year, s.from)));
+  const last = Math.max(...all.map((s) => at(s.year, s.to)));
+  const years = range(Math.floor(first / 12), Math.floor(last / 12));
+
+  const pick = (id: string) => {
+    const next = picked === id ? null : id;
+    setPicked(next);
+    if (!next) return;
+    const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    document
+      .getElementById(`tl-${id}`)
+      ?.scrollIntoView?.({ behavior: still ? "auto" : "smooth", block: "center" });
+  };
+
+  const block = (span: Span, withLogo: boolean) => {
+    const entry = byId.get(span.id)!;
+    const hk = !entry.logo;
+    return (
+      <button
+        key={`${span.id}-${span.from}`}
+        type="button"
+        className={`run${hk ? " run-hk" : ""}${picked === entry.id ? " is-on" : ""}`}
+        style={{ gridColumn: `${span.from + 1} / ${span.to + 2}`, "--tint": entry.tint } as CSSProperties}
+        aria-label={`${entry.title}, ${entry.date.replace(" - ", " to ")}`}
+        aria-controls={`tl-${entry.id}`}
+        aria-pressed={picked === entry.id}
+        onClick={() => pick(entry.id)}
+      >
+        {range(span.from, span.to).map((m) => {
+          const ahead = at(span.year, m) > now;
+          const isNow = entry.active && at(span.year, m) === now;
+          return (
+            <i key={m} className={["sq", ahead && "ahead", isNow && "sq-now"].filter(Boolean).join(" ")}>
+              {hk && (
+                <>
+                  <b />
+                  <b />
+                </>
+              )}
+              {!hk && withLogo && m === span.from && <img src={entry.logo!} alt="" />}
+            </i>
+          );
+        })}
+      </button>
+    );
+  };
 
   return (
     <section className="sec tl">
       <SectionHead number="01" id="timeline" title="timeline" />
 
-      <p className="meta tl-key" aria-hidden="true">
-        <span className="key-onda">onda</span>
-        <span className="key-work">internships</span>
-      </p>
-
-      <ol role="list" aria-labelledby="timeline">
-        {rows.map(({ lane, entry }, i) => {
-          const rails = (
-            <span className="rails" aria-hidden="true">
-              {pieces[i].map((p) => (
-                <span
-                  key={p.lane + p.part}
-                  className={`ln ${LINE[p.lane]} ${PART[p.part]}${p.dashed ? " ln-dashed" : ""}`}
-                />
+      <div className={picked ? "tl-grid picking" : "tl-grid"} role="group" aria-label="timeline by month">
+        <div className="tl-yr tl-head" aria-hidden="true">
+          <span />
+          <div className="tl-r">
+            <span />
+            <div className="tl-cells tl-mon">
+              {MONTHS.map((m, i) => (
+                <span key={i}>{m[0]}</span>
               ))}
-              <span
-                className={`nd ${NODE[lane]}${entry ? "" : " nd-now"}${entry?.seed ? " nd-seed" : ""}`}
-              />
-            </span>
-          );
+            </div>
+          </div>
+        </div>
 
-          if (!entry)
-            return (
-              <li key="now" className="row tl-now">
-                {rails}
-                <p className="meta row-meta">
-                  <span>{monthLabel(today)}</span>
-                  <span className="now">now</span>
-                </p>
-              </li>
-            );
-
+        {years.map((year) => {
+          const lanes = LANES.filter((lane) => all.some((s) => s.year === year && s.lane === lane));
           return (
-            <li key={entry.title} className="row">
-              {rails}
-              <p className="meta row-meta">
-                <span>{entry.date.replace(" - ", " – ")}</span>
-                <span className="sep" aria-hidden="true">
-                  {" · "}
-                </span>
-                <span>{entry.location}</span>
-                {entry.extra && <span>{entry.extra}</span>}
-                {entry.active && (
-                  <span className="tag">{runLength(entry.date, today)}</span>
-                )}
-              </p>
-
-              <div className="row-body">
-                <h3 className="row-title">
-                  {entry.is_exp ? (
-                    <OutLink href={entry.is_exp}>{entry.title}</OutLink>
-                  ) : (
-                    entry.title
-                  )}
-                </h3>
-                <img src={entry.logo} alt="" className="row-pic" />
-                <p className="row-text text-pretty">{entry.description}</p>
+            <div key={year} className="tl-yr">
+              <span className="tl-yr-n">{year}</span>
+              <div className="tl-rows">
+                {lanes.map((lane) => {
+                  const shown = new Set<string>();
+                  return (
+                    <div key={lane} className="tl-r">
+                      <span className="tl-rn">{lane}</span>
+                      <div className="tl-cells">
+                        {range(0, 11)
+                          .filter((m) => at(year, m) >= first && at(year, m) <= last)
+                          .map((m) => (
+                            <i
+                              key={m}
+                              aria-hidden="true"
+                              className={at(year, m) > now ? "sq-e ahead" : "sq-e"}
+                              style={{ gridColumn: m + 1 }}
+                            />
+                          ))}
+                        {all
+                          .filter((s) => s.year === year && s.lane === lane)
+                          .map((s) => {
+                            const withLogo = !shown.has(s.id);
+                            shown.add(s.id);
+                            return block(s, withLogo);
+                          })}
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
-            </li>
+            </div>
           );
         })}
+
+        {last > now && <p className="meta tl-note">still to come</p>}
+      </div>
+
+      <ol role="list" aria-labelledby="timeline" className="tl-list">
+        {timelineData.map((entry) => (
+          <li key={entry.id} id={`tl-${entry.id}`} className={picked === entry.id ? "row is-on" : "row"}>
+            <p className="meta row-meta">
+              <span>{entry.date.replace(" - ", " – ")}</span>
+              {entry.location && (
+                <>
+                  <span className="sep" aria-hidden="true">
+                    {" · "}
+                  </span>
+                  <span>{entry.location}</span>
+                </>
+              )}
+              {entry.active && <span className="now">now</span>}
+            </p>
+
+            <div className="row-body">
+              <h3 className="row-title">
+                {entry.is_exp ? <OutLink href={entry.is_exp}>{entry.title}</OutLink> : entry.title}
+              </h3>
+              {entry.logo ? (
+                <img src={entry.logo} alt="" className="row-pic" />
+              ) : (
+                <span className="row-pic hk-pic" aria-hidden="true">
+                  <b />
+                  <b />
+                  <b />
+                </span>
+              )}
+              {(entry.description || entry.hacks) && (
+                <div className="row-text">
+                  {entry.description && <p className="text-pretty">{entry.description}</p>}
+                  {entry.hacks && (
+                    <ul role="list" className="hacks">
+                      {entry.hacks.map((h) => (
+                        <li key={h.name}>
+                          {h.link ? (
+                            <a href={h.link} target="_blank" rel="noopener noreferrer">
+                              {h.name}
+                            </a>
+                          ) : (
+                            <span>{h.name}</span>
+                          )}
+                          <span className="meta">
+                            {h.event}
+                            {h.note && ` · ${h.note}`}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
+            </div>
+          </li>
+        ))}
       </ol>
     </section>
   );
