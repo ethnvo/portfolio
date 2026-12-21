@@ -55,8 +55,7 @@ describe("the banner", () => {
       (el.textContent ?? "").replace(/\s+/g, " ").trim()
     );
     expect(lines).toEqual([
-      "i'm",
-      "ethan vo",
+      "ethanvo.dev",
       "fullstack & mobile engineer",
       "currently building onda",
     ]);

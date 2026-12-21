@@ -30,7 +30,7 @@ const isWorkingFont = (file: string) =>
   );
 
 // Hidden LinkedIn banner generator. Reachable at /#banner.
-// Draws the cover in the site's look (the name and role on the mist frame,
+// Draws the cover in the site's look (the address and role on the mist frame,
 // and a small paper card with the onda logo: "currently building onda") and
 // exports it as a PNG at double size. The words stay between x 520 and 1500:
 // the profile photo covers the bottom-left, and phones crop both sides.
@@ -81,13 +81,10 @@ const Banner = () => {
           style={ARTWORK}
           className="relative mx-auto shrink-0 overflow-hidden whitespace-nowrap leading-none"
         >
-          <span className="absolute left-[566px] top-[96px] text-[24px] font-medium text-[#55605F]">
-            i&apos;m
+          <span className="absolute left-[560px] top-[120px] text-[104px] font-semibold tracking-[-0.045em]">
+            ethanvo<span className="text-[#8A9694]">.dev</span>
           </span>
-          <span className="absolute left-[560px] top-[126px] text-[112px] font-semibold tracking-[-0.045em]">
-            ethan vo
-          </span>
-          <span className="absolute left-[564px] top-[264px] text-[30px] font-medium tracking-[-0.015em]">
+          <span className="absolute left-[564px] top-[258px] text-[30px] font-medium tracking-[-0.015em]">
             fullstack &amp; mobile engineer
           </span>
           <div className="absolute left-[1116px] right-[84px] top-[132px] flex h-[132px] items-center gap-[22px] rounded-[28px] bg-[#FCFCFB] px-[30px] shadow-[0_0_0_1px_rgba(14,18,17,0.06),0_30px_50px_-30px_rgba(14,18,17,0.25)]">
