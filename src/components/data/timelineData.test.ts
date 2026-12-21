@@ -1,19 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { whenLabel } from "./timelineData";
+import { monthIndex, monthLabel, runLength, span } from "./timelineData";
 
-describe("whenLabel", () => {
-  it("says now for a role that is still going", () => {
-    expect(whenLabel({ active: true, date: "March 2026 - Current" })).toBe(
-      "now"
-    );
+describe("timeline dates", () => {
+  it("reads a month, and nothing else", () => {
+    expect(monthIndex("Mar 2026")).toBe(2026 * 12 + 2);
+    expect(monthIndex("Present")).toBeNull();
+    expect(monthIndex("March 2026")).toBeNull();
   });
 
-  it("gives a finished role the year it started", () => {
-    expect(whenLabel({ active: false, date: "June 2025 - Sept 2025" })).toBe(
-      "2025"
-    );
-    expect(whenLabel({ active: false, date: "Dec 2024 - Feb 2025" })).toBe(
-      "2024"
-    );
+  it("takes a range or a single month", () => {
+    expect(span("Jun 2026 - Sep 2026")).toEqual([2026 * 12 + 5, 2026 * 12 + 8]);
+    expect(span("Mar 2026 - Present")).toEqual([2026 * 12 + 2, null]);
+    expect(span("Apr 2025")).toEqual([2025 * 12 + 3, 2025 * 12 + 3]);
+  });
+
+  it("counts a current role in months, this month included", () => {
+    expect(runLength("Mar 2026 - Present", new Date(2026, 11, 21))).toBe("10 months");
+    expect(runLength("Dec 2026 - Present", new Date(2026, 11, 1))).toBe("1 month");
+    expect(monthLabel(new Date(2026, 11, 21))).toBe("Dec 2026");
   });
 });

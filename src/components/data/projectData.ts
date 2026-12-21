@@ -45,15 +45,6 @@ export const projects: Project[] = [
       "AI mock interviews tailored to a job description, with voice-driven sessions and detailed feedback.",
   },
   {
-    title: "Plus1 (Flutter MVP)",
-    logo: "/logos/plus1.svg",
-    link: "https://devpost.com/software/plus1-ypledt",
-    event: "LAHacks 2025",
-    technologies: ["Flutter", "Dart", "Google Firebase"],
-    description:
-      "The original MVP of onda: find or start real-time meetups, like study sessions or lunch hangouts.",
-  },
-  {
     title: "AutoFeeder",
     logo: "/logos/bithacks.png",
     link: "",

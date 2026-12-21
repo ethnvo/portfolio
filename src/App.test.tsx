@@ -6,13 +6,6 @@ import App from "./App";
 // fail when a role, a project or a link goes missing from the data files.
 const roles = [
   {
-    when: "now",
-    title: "Founder at onda",
-    meta: "Mar 2026 – Present · Irvine, CA",
-    link: null,
-    says: "Leading a 9-person team building onda, an app for finding and joining spontaneous meetups nearby.",
-  },
-  {
     when: "2026",
     title: "SDE Intern at Amazon Music",
     meta: "Sep 2026 – Dec 2026 · Culver City, CA",
@@ -27,11 +20,25 @@ const roles = [
     says: "Built a fault-tolerant pipeline for hardware test logs, running across thousands of machines.",
   },
   {
+    when: "now",
+    title: "Founder at onda",
+    meta: "Mar 2026 – Present · Irvine, CA",
+    link: null,
+    says: "Leading a 9-person team building onda, an app for finding and joining spontaneous meetups nearby.",
+  },
+  {
     when: "2025",
     title: "SWE Intern at koderAI",
     meta: "Jun 2025 – Sep 2025 · Irvine, CA",
     link: "https://koder.com/",
     says: "Built backend services for AI logging and prompt workflows, and an automated Android build pipeline.",
+  },
+  {
+    when: "2025",
+    title: "Plus1 at LA Hacks",
+    meta: "Apr 2025 · Los Angeles, CA",
+    link: "https://devpost.com/software/plus1-ypledt",
+    says: "A weekend hackathon build that became the first version of onda.",
   },
 ];
 
@@ -53,15 +60,6 @@ const work = [
     link: "https://devpost.com/software/awspeak",
     picture: "/logos/awspeak.jpeg",
     says: "AI mock interviews tailored to a job description, with voice-driven sessions and detailed feedback.",
-  },
-  {
-    title: "Plus1 (Flutter MVP)",
-    event: "LAHacks 2025",
-    award: null,
-    stack: "Flutter, Dart, Google Firebase",
-    link: "https://devpost.com/software/plus1-ypledt",
-    picture: "/logos/plus1.svg",
-    says: "The original MVP of onda: find or start real-time meetups, like study sessions or lunch hangouts.",
   },
   {
     title: "AutoFeeder",
@@ -142,20 +140,25 @@ describe("the page", () => {
     }
   });
 
-  it("lists every role with when, where and what", () => {
+  it("lists every role with when, where and what, newest start first", () => {
     render(<App />);
-    const rows = within(
+    const [nowRow, ...rows] = within(
       screen.getByRole("list", { name: "timeline" })
     ).getAllByRole("listitem");
+
+    // The top of the rail is today: a "now" row with no role of its own.
+    expect(within(nowRow).queryByRole("heading")).toBeNull();
+    expect(within(nowRow).getByText("now")).toBeTruthy();
+
     expect(
       rows.map((row) => text(within(row).getByRole("heading", { level: 3 })))
     ).toEqual(roles.map((role) => role.title));
 
     roles.forEach((role, i) => {
       const row = within(rows[i]);
-      // Only a current role is marked "now"; the dates say when the rest were.
-      if (role.when === "now") expect(row.getByText("now"), role.title).toBeTruthy();
-      else expect(row.queryByText("now"), role.title).toBeNull();
+      // A current role says how long it has run; nothing else says "now".
+      expect(row.queryByText("now"), role.title).toBeNull();
+      if (role.when === "now") expect(text(rows[i])).toMatch(/\d+ months?/);
       expect(text(rows[i]), role.title).toContain(role.meta);
       expect(text(rows[i]), role.title).toContain(role.says);
       const link = row.queryByRole("link");
@@ -165,6 +168,26 @@ describe("the page", () => {
         expect(link.getAttribute("rel")).toBe("noopener noreferrer");
       }
     });
+  });
+
+  it("runs onda's rail past the internships it overlapped, dashed back to Plus1", () => {
+    render(<App />);
+    const rows = within(
+      screen.getByRole("list", { name: "timeline" })
+    ).getAllByRole("listitem");
+    const rails = rows.map((row) =>
+      [...row.querySelectorAll(".ln")].map((ln) =>
+        [...ln.classList].filter((c) => c !== "ln").join(" ")
+      )
+    );
+    expect(rails).toEqual([
+      ["ln-onda ln-down"], // now
+      ["ln-onda ln-full", "ln-work ln-down"], // Amazon
+      ["ln-onda ln-full", "ln-work ln-up"], // Equus, straight into Amazon
+      ["ln-onda ln-up", "ln-onda ln-down ln-dashed"], // onda
+      ["ln-onda ln-full ln-dashed"], // koderAI: not joined to Equus
+      ["ln-onda ln-up ln-dashed"], // Plus1
+    ]);
   });
 
   it("shows every project with its picture, event, award and write-up, and no tech stack", () => {
