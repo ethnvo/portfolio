@@ -14,17 +14,6 @@ export type timeline = {
 // Titles are written the way they show: lowercase, keeping a company's own capitals.
 export const timelineData: timeline[] = [
   {
-    title: "sde intern @ amazon music",
-    active: true,
-    extra: null,
-    location: "Culver City, CA",
-    date: "Sept 2026 - Dec 2026",
-    description:
-      "Building platform services for Amazon Music (Podcasts), the systems behind podcast playback and discovery at scale.",
-    logo: "/logos/amazon-music.png",
-    is_exp: "https://www.amazon.jobs/",
-  },
-  {
     title: "founder @ onda",
     active: true,
     extra: null,
@@ -34,6 +23,17 @@ export const timelineData: timeline[] = [
       "Leading a 9-person team building onda (the rebuild of Plus1): a React Native + Expo app for real-time, map-based discovery and coordination of spontaneous meetups.",
     logo: "/logos/onda-icon.svg",
     is_exp: null,
+  },
+  {
+    title: "sde intern @ amazon music",
+    active: false,
+    extra: null,
+    location: "Culver City, CA",
+    date: "Sept 2026 - Dec 2026",
+    description:
+      "Built a new data service for reading podcast listener state, and an AI agent with its own MCP server, integrated with other internal services.",
+    logo: "/logos/amazon-music.png",
+    is_exp: "https://www.amazon.jobs/",
   },
   {
     title: "swe intern @ equus compute solutions",

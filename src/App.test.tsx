@@ -7,17 +7,17 @@ import App from "./App";
 const roles = [
   {
     when: "now",
-    title: "sde intern @ amazon music",
-    meta: "Sept 2026 – Dec 2026 · Culver City, CA",
-    link: "https://www.amazon.jobs/",
-    says: "Building platform services for Amazon Music (Podcasts), the systems behind podcast playback and discovery at scale.",
-  },
-  {
-    when: "now",
     title: "founder @ onda",
     meta: "March 2026 – Current · Irvine, CA",
     link: null,
     says: "Leading a 9-person team building onda (the rebuild of Plus1): a React Native + Expo app for real-time, map-based discovery and coordination of spontaneous meetups.",
+  },
+  {
+    when: "2026",
+    title: "sde intern @ amazon music",
+    meta: "Sept 2026 – Dec 2026 · Culver City, CA",
+    link: "https://www.amazon.jobs/",
+    says: "Built a new data service for reading podcast listener state, and an AI agent with its own MCP server, integrated with other internal services.",
   },
   {
     when: "2026",
