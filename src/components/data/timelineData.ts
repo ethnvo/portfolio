@@ -21,7 +21,7 @@ export const timelineData: timeline[] = [
     date: "March 2026 - Current",
     description:
       "Leading a 9-person team building onda, an app for finding and joining spontaneous meetups nearby.",
-    logo: "/logos/onda-icon.svg",
+    logo: "/logos/onda.png",
     is_exp: null,
   },
   {
