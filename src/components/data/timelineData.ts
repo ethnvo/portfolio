@@ -7,6 +7,7 @@
 export type Lane = "school" | "building" | "work";
 export type Run = { year: number; lane: Lane; from: number; to: number | "now" };
 export type Hack = { name: string; event: string; note: string | null; link: string | null };
+export type Course = { code: string; name: string };
 
 export type timeline = {
   id: string;
@@ -20,6 +21,9 @@ export type timeline = {
   is_exp: string | null;
   runs: Run[];
   hacks?: Hack[];
+  // Classes by quarter ("Fall 2025"), shown on a school square: on hover,
+  // or in this entry when a square is tapped. Major classes only.
+  courses?: Record<string, Course[]>;
 };
 
 // Newest start first, the order of the list. Titles, dates and places are
@@ -121,6 +125,59 @@ export const timelineData: timeline[] = [
       { year: 2026, lane: "school", from: 0, to: 5 },
       { year: 2027, lane: "school", from: 0, to: 5 },
     ],
+    // Official titles from the UCI General Catalogue 2026-27, under today's
+    // codes (IN4MATX 43, 113 and 115 are now SWE 43, 113 and 115).
+    courses: {
+      "Fall 2023": [
+        { code: "I&C SCI 32A", name: "Python Programming and Libraries (Accelerated)" },
+        { code: "MATH 2B", name: "Single-Variable Calculus II" },
+      ],
+      "Winter 2024": [
+        { code: "I&C SCI 33", name: "Intermediate Programming" },
+        { code: "SWE 43", name: "Introduction to Software Engineering" },
+        { code: "I&C SCI 6B", name: "Boolean Logic and Discrete Structures" },
+      ],
+      "Spring 2024": [
+        { code: "I&C SCI 45C", name: "Programming in C/C++ as a Second Language" },
+        { code: "MATH 3A", name: "Introduction to Linear Algebra" },
+      ],
+      "Fall 2024": [{ code: "I&C SCI 6D", name: "Discrete Mathematics for Computer Science" }],
+      "Winter 2025": [
+        { code: "I&C SCI 45J", name: "Programming in Java as a Second Language" },
+        { code: "STATS 67", name: "Introduction to Probability and Statistics for Computer Science" },
+      ],
+      "Spring 2025": [
+        { code: "I&C SCI 46", name: "Data Structure Implementation and Analysis" },
+        { code: "I&C SCI 51", name: "Introductory Computer Organization" },
+      ],
+      "Fall 2025": [
+        { code: "COMPSCI 143A", name: "Principles of Operating Systems" },
+        { code: "COMPSCI 132", name: "Computer Networks" },
+      ],
+      "Winter 2026": [
+        { code: "COMPSCI 161", name: "Design and Analysis of Algorithms" },
+        { code: "COMPSCI 141", name: "Concepts in Programming Languages" },
+        { code: "IN4MATX 133", name: "User Interaction Software" },
+      ],
+      "Spring 2026": [
+        { code: "COMPSCI 122A", name: "Introduction to Data Management" },
+        { code: "SWE 113", name: "Requirements Analysis and Engineering" },
+        { code: "SWE 115", name: "Software Testing, Analysis, and Quality Assurance" },
+        { code: "IN4MATX 143", name: "Information Visualization" },
+      ],
+      "Winter 2027": [
+        { code: "IN4MATX 191A", name: "Senior Design Project" },
+        { code: "SWE 122", name: "Software Design: Structure and Implementation" },
+        { code: "IN4MATX 131", name: "Human Computer Interaction" },
+        { code: "I&C SCI 139W", name: "Critical Writing on Information Technology" },
+      ],
+      "Spring 2027": [
+        { code: "IN4MATX 191B", name: "Senior Design Project" },
+        { code: "SWE 121", name: "Software Design: Applications" },
+        { code: "SWE 124", name: "Internet Applications Engineering" },
+        { code: "IN4MATX 151", name: "Project Management" },
+      ],
+    },
   },
 ];
 
@@ -130,6 +187,10 @@ export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "
 /** A month as one number, so two can be compared: year * 12 + month (0-11). */
 export const at = (year: number, month: number): number => year * 12 + month;
 export const thisMonth = (today: Date): number => at(today.getFullYear(), today.getMonth());
+
+/** The quarter a school month falls in: "Fall 2025". Summer is null. */
+export const quarterOf = (year: number, month: number): string | null =>
+  month >= 8 ? `Fall ${year}` : month <= 2 ? `Winter ${year}` : month <= 5 ? `Spring ${year}` : null;
 
 export type Span = { id: string; lane: Lane; year: number; from: number; to: number };
 

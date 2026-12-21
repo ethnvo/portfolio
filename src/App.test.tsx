@@ -231,6 +231,31 @@ describe("the page", () => {
     expect(first?.getAttribute("src")).toBe("/logos/uci.png");
   });
 
+  it("keeps each school quarter's classes on its squares, and lists them when one is tapped", async () => {
+    render(<App />);
+    const grid = screen.getByRole("group", { name: "timeline by month" });
+    const fall25 = [...grid.querySelectorAll<HTMLElement>('[data-q="Fall 2025"]')];
+    expect(fall25).toHaveLength(4); // Sep to Dec
+    expect(text(fall25[0].querySelector(".tip"))).toBe(
+      "Fall 2025COMPSCI 143A Principles of Operating SystemsCOMPSCI 132 Computer Networks"
+    );
+    // Only school squares carry classes; none in the summer.
+    expect(grid.querySelectorAll(".tip")).toHaveLength(grid.querySelectorAll("[data-q]").length);
+    expect(grid.querySelector('[data-q^="Summer"]')).toBeNull();
+
+    const uci = document.getElementById("tl-uci")!;
+    expect(uci.querySelector(".term")).toBeNull();
+    await act(async () => fall25[1].click());
+    expect(text(uci.querySelector(".term"))).toBe(
+      "Fall 2025COMPSCI 143A Principles of Operating SystemsCOMPSCI 132 Computer Networks"
+    );
+    // Another quarter swaps the list; the same one again lets it go.
+    await act(async () => grid.querySelector<HTMLElement>('[data-q="Winter 2027"]')!.click());
+    expect(text(uci.querySelector(".term .meta"))).toBe("Winter 2027");
+    await act(async () => grid.querySelector<HTMLElement>('[data-q="Winter 2027"]')!.click());
+    expect(uci.querySelector(".term")).toBeNull();
+  });
+
   it("picks an entry when its block is tapped, and lets it go on a second tap", async () => {
     render(<App />);
     const grid = screen.getByRole("group", { name: "timeline by month" });

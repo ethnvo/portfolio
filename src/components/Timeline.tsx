@@ -5,6 +5,7 @@ import {
   LANES,
   MONTHS,
   at,
+  quarterOf,
   spans,
   thisMonth,
   timelineData,
@@ -19,6 +20,8 @@ const range = (from: number, to: number) =>
 // a block picks its entry in the list below and scrolls to it.
 const Timeline = ({ today = new Date() }: { today?: Date }) => {
   const [picked, setPicked] = useState<string | null>(null);
+  // The school quarter a tapped square belongs to, to list its classes.
+  const [quarter, setQuarter] = useState<string | null>(null);
   const all = spans(timelineData, today);
   const now = thisMonth(today);
   const first = Math.min(...all.map((s) => at(s.year, s.from)));
@@ -27,9 +30,10 @@ const Timeline = ({ today = new Date() }: { today?: Date }) => {
   // Each entry's logo once, on its first square; its colour carries it after.
   const opening = new Set(timelineData.map((e) => all.find((s) => s.id === e.id)));
 
-  const pick = (id: string) => {
-    const next = picked === id ? null : id;
+  const pick = (id: string, q: string | null) => {
+    const next = picked === id && quarter === q ? null : id;
     setPicked(next);
+    setQuarter(next ? q : null);
     if (!next) return;
     const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     document
@@ -49,13 +53,36 @@ const Timeline = ({ today = new Date() }: { today?: Date }) => {
         aria-label={`${entry.title}, ${entry.date.replace(" - ", " to ")}`}
         aria-controls={`tl-${entry.id}`}
         aria-pressed={picked === entry.id}
-        onClick={() => pick(entry.id)}
+        onClick={(e) => {
+          const q = (e.target as HTMLElement).closest<HTMLElement>("[data-q]")?.dataset.q ?? null;
+          pick(entry.id, q);
+        }}
       >
         {range(span.from, span.to).map((m) => {
           const ahead = at(span.year, m) > now;
           const isNow = entry.active && at(span.year, m) === now;
+          const q = quarterOf(span.year, m);
+          const classes = q ? entry.courses?.[q] : undefined;
           return (
-            <i key={m} className={["sq", ahead && "ahead", isNow && "sq-now"].filter(Boolean).join(" ")}>
+            <i
+              key={m}
+              className={["sq", ahead && "ahead", isNow && "sq-now"].filter(Boolean).join(" ")}
+              data-q={classes ? q! : undefined}
+            >
+              {classes && (
+                // On hover (a pointer that can hover): that quarter's classes.
+                <span className={m >= 6 ? "tip tip-r" : "tip"} aria-hidden="true">
+                  <span className="tip-q">
+                    {q}
+                    {ahead && " · planned"}
+                  </span>
+                  {classes.map((c) => (
+                    <span key={c.code} className="tip-c">
+                      <b>{c.code}</b> {c.name}
+                    </span>
+                  ))}
+                </span>
+              )}
               {hk && (
                 <>
                   <b />
@@ -148,9 +175,21 @@ const Timeline = ({ today = new Date() }: { today?: Date }) => {
                   <b />
                 </span>
               )}
-              {(entry.description || entry.hacks) && (
+              {(entry.description || entry.hacks || (picked === entry.id && quarter)) && (
                 <div className="row-text">
                   {entry.description && <p className="text-pretty">{entry.description}</p>}
+                  {picked === entry.id && quarter && entry.courses?.[quarter] && (
+                    <div className="term">
+                      <p className="meta">{quarter}</p>
+                      <ul role="list">
+                        {entry.courses[quarter].map((c) => (
+                          <li key={c.code}>
+                            <span className="meta">{c.code}</span> {c.name}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                   {entry.hacks && (
                     <ul role="list" className="hacks">
                       {entry.hacks.map((h) => (

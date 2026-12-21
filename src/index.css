@@ -536,6 +536,66 @@ html {
   .picking .run.is-on {
     opacity: 1;
   }
+  /* A school square's classes, on hover. Never on touch: there a tap
+     lists them in the UC Irvine entry instead. */
+  .tip {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 0.5rem);
+    left: -0.25rem;
+    z-index: 5;
+    width: max-content;
+    max-width: 17rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.625rem;
+    background: var(--on-calm);
+    color: var(--calm);
+    font-size: 0.75rem;
+    font-style: normal;
+    line-height: 1.125rem;
+    text-align: left;
+    box-shadow: 0 0.75rem 1.5rem -0.75rem var(--shadow);
+    pointer-events: none;
+  }
+  .tip-r {
+    left: auto;
+    right: -0.25rem;
+  }
+  .tip-q {
+    display: block;
+    margin-bottom: 0.25rem;
+    opacity: 0.65;
+  }
+  .tip-c {
+    display: block;
+  }
+  .tip-c b {
+    font-weight: 500;
+  }
+  @media (hover: hover) {
+    .sq:hover > .tip {
+      display: block;
+    }
+    .picking .run:hover {
+      opacity: 1;
+    }
+  }
+  .term {
+    margin-top: 0.75rem;
+    padding: 0.75rem 0.875rem;
+    border-radius: 0.75rem;
+    background: var(--calm);
+    box-shadow: inset 0 0 0 1px var(--rule);
+  }
+  .term ul {
+    margin-top: 0.25rem;
+  }
+  .term li {
+    padding: 0.1875rem 0;
+  }
+  .term li .meta {
+    margin-right: 0.375rem;
+  }
   .tl-list {
     margin-top: 2rem;
     border-top: 1px solid var(--rule);
@@ -773,6 +833,18 @@ html {
     }
     .tl-list {
       margin-top: 3rem;
+    }
+    .tip {
+      bottom: calc(100% + 0.6667rem);
+      max-width: 24rem;
+      padding: 0.8333rem 1rem;
+      border-radius: 0.8333rem;
+      font-size: 1rem;
+      line-height: 1.5rem;
+    }
+    .term {
+      padding: 1rem 1.1667rem;
+      border-radius: 1rem;
     }
     .tl-list .row {
       margin: 0 -1rem;
