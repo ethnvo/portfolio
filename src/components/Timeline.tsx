@@ -117,8 +117,6 @@ const Timeline = ({ today = new Date() }: { today?: Date }) => {
             </div>
           );
         })}
-
-        {last > now && <p className="meta tl-note">still to come</p>}
       </div>
 
       <ol role="list" aria-labelledby="timeline" className="tl-list">
