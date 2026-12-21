@@ -212,6 +212,22 @@ describe("the page", () => {
     expect(lastYear.querySelectorAll(".sq-e")).toHaveLength(6);
   });
 
+  it("shows each logo once, on the first square of its entry", () => {
+    render(<App />);
+    const grid = screen.getByRole("group", { name: "timeline by month" });
+    const logos = [...grid.querySelectorAll(".sq img")].map((img) => img.getAttribute("src"));
+    expect(logos.sort()).toEqual([
+      "/logos/amazon-music.png",
+      "/logos/equus.png",
+      "/logos/koderAI.png",
+      "/logos/onda.png",
+      "/logos/uci.png",
+    ]);
+    // UC Irvine's is on its very first month, Sep 2023.
+    const first = grid.querySelector(".tl-yr:not(.tl-head) .sq img");
+    expect(first?.getAttribute("src")).toBe("/logos/uci.png");
+  });
+
   it("picks an entry when its block is tapped, and lets it go on a second tap", async () => {
     render(<App />);
     const grid = screen.getByRole("group", { name: "timeline by month" });

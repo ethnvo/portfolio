@@ -24,6 +24,8 @@ const Timeline = ({ today = new Date() }: { today?: Date }) => {
   const first = Math.min(...all.map((s) => at(s.year, s.from)));
   const last = Math.max(...all.map((s) => at(s.year, s.to)));
   const years = range(Math.floor(first / 12), Math.floor(last / 12));
+  // Each entry's logo once, on its first square; its colour carries it after.
+  const opening = new Set(timelineData.map((e) => all.find((s) => s.id === e.id)));
 
   const pick = (id: string) => {
     const next = picked === id ? null : id;
@@ -91,7 +93,6 @@ const Timeline = ({ today = new Date() }: { today?: Date }) => {
               <span className="tl-yr-n">{year}</span>
               <div className="tl-rows">
                 {lanes.map((lane) => {
-                  const shown = new Set<string>();
                   return (
                     <div key={lane} className="tl-r">
                       <div className="tl-cells">
@@ -107,11 +108,7 @@ const Timeline = ({ today = new Date() }: { today?: Date }) => {
                           ))}
                         {all
                           .filter((s) => s.year === year && s.lane === lane)
-                          .map((s) => {
-                            const withLogo = !shown.has(s.id);
-                            shown.add(s.id);
-                            return block(s, withLogo);
-                          })}
+                          .map((s) => block(s, opening.has(s)))}
                       </div>
                     </div>
                   );
