@@ -18,12 +18,6 @@ const About = () => (
           Hi! I&apos;m Ethan Vo, a fourth-year Software Engineering major at UC
           Irvine.
         </p>
-        <p>
-          I thrive under pressure, whether I&apos;m leading teams, competing in
-          hackathons, or building startups. Always trying to reach the next
-          level as an engineer, a leader, and a founder who turns ideas into
-          impact.
-        </p>
       </div>
 
       <div className="actions">

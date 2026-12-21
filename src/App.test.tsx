@@ -90,9 +90,7 @@ describe("the page", () => {
     expect(text(about)).toContain(
       "Hi! I'm Ethan Vo, a fourth-year Software Engineering major at UC Irvine."
     );
-    expect(text(about)).toContain(
-      "I thrive under pressure, whether I'm leading teams, competing in hackathons, or building startups. Always trying to reach the next level as an engineer, a leader, and a founder who turns ideas into impact."
-    );
+    expect(text(about)).not.toContain("I thrive under pressure");
     expect(screen.getByRole("img", { name: "Ethan Vo" }).getAttribute("src")).toBe(
       "/headshot.png"
     );
