@@ -1,23 +1,19 @@
 const newTab = { target: "_blank", rel: "noopener noreferrer" };
 
-// The opening frame: the teaser's line, who I am, and how to reach me.
+// The opening, on the frame: name and photo side by side, then who I am and
+// how to reach me.
 const About = () => (
-  <div className="grid items-center gap-11 md:grid-cols-[minmax(0,1fr)_auto] md:gap-16">
-    <div>
-      <h1 className="headline text-[31.5vw] md:text-[min(21vw,19rem)]">
-        <span className="headline-word">
-          <span className="headline-im">i&apos;m</span> ethan
-        </span>
-      </h1>
+  <div className="hero">
+    <h1 className="hero-name">
+      <span className="hero-im">i&apos;m</span> ethan
+    </h1>
 
-      <p className="mt-[1.125rem] text-[1.375rem] font-bold leading-[1.15] tracking-[-0.02em] md:mt-[1.625rem] md:text-[1.6875rem]">
-        fullstack &amp; mobile engineer
-      </p>
+    <img src="/headshot.png" alt="Ethan Vo" className="me" />
 
-      {/* Body text, here and in the timeline and projects: on desktop the
-          line height is a ratio (28px lines on 18px text), not a length, so
-          text a reader has enlarged keeps its line spacing. */}
-      <div className="mt-3.5 max-w-[36em] space-y-3.5 text-pretty text-[1.03125rem] font-medium leading-normal md:text-lg md:leading-[1.5556]">
+    <div className="intro">
+      <p className="role">fullstack &amp; mobile engineer</p>
+
+      <div className="bio text-pretty">
         <p>
           Hi! I&apos;m Ethan Vo, a fourth-year Software Engineering major at UC
           Irvine.
@@ -30,7 +26,7 @@ const About = () => (
         </p>
       </div>
 
-      <div className="mt-[1.625rem] flex flex-wrap items-center gap-x-[1.375rem] gap-y-4 md:mt-8">
+      <div className="actions">
         <a href="/Ethan Vo Resume F.pdf" className="btn btn-solid" {...newTab}>
           explore my cv
         </a>
@@ -41,24 +37,20 @@ const About = () => (
         >
           contact me
         </a>
-        <a href="https://github.com/ethnvo/" className="link" {...newTab}>
-          github
-        </a>
-        <a
-          href="https://www.linkedin.com/in/ethnvo/"
-          className="link"
-          {...newTab}
-        >
-          linkedin
-        </a>
+        <div className="links">
+          <a href="https://github.com/ethnvo/" className="link" {...newTab}>
+            github
+          </a>
+          <a
+            href="https://www.linkedin.com/in/ethnvo/"
+            className="link"
+            {...newTab}
+          >
+            linkedin
+          </a>
+        </div>
       </div>
     </div>
-
-    <img
-      src="/headshot.png"
-      alt="Ethan Vo"
-      className="me order-first ml-[0.6875rem] h-[9.375rem] w-[9.375rem] object-cover md:order-none md:mb-[1.375rem] md:ml-0 md:mr-[1.375rem] md:h-[min(29vw,25rem)] md:w-[min(29vw,25rem)]"
-    />
   </div>
 );
 

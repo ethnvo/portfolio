@@ -18,10 +18,6 @@ function useHash() {
   return hash;
 }
 
-// Every band of the page shares the same side gutters and content column.
-const gutter = "px-5 md:px-[6vw]";
-const column = "mx-auto max-w-[79.25rem]";
-
 type SiteProps = { theme: Theme; onToggleTheme: () => void };
 
 // The portfolio itself.
@@ -36,14 +32,9 @@ function Site({ theme, onToggleTheme }: SiteProps) {
   }, []);
 
   return (
-    <div className="min-h-screen bg-calm text-on-calm">
-      {/* The frame: one flat colour behind the nav and the opening line. */}
-      <header
-        className={`bg-frame pt-5 text-on-frame md:pt-[1.625rem] ${gutter}`}
-      >
-        <div className={column}>
-          <Navbar theme={theme} onToggleTheme={onToggleTheme} />
-        </div>
+    <div className="page">
+      <header className="wrap">
+        <Navbar theme={theme} onToggleTheme={onToggleTheme} />
       </header>
 
       <main>
@@ -51,35 +42,20 @@ function Site({ theme, onToggleTheme }: SiteProps) {
             so "about" has to land at the very top to keep it in view. The
             scroll margin is far taller than the nav, which stops the scroll
             at the top of the page. */}
-        <section
-          id="about"
-          className={`scroll-mt-[50vh] bg-frame pb-[4.25rem] pt-11 text-on-frame md:pb-[6.5rem] md:pt-[5.25rem] ${gutter}`}
-        >
-          <div className={column}>
-            <About />
-          </div>
+        <section id="about" className="wrap scroll-mt-[50vh]">
+          <About />
         </section>
 
-        {/* The page under the opening. */}
-        <div
-          className={`pb-[5.25rem] pt-[4.75rem] md:pb-[8.5rem] md:pt-[7.75rem] ${gutter}`}
-        >
-          <div className={`${column} space-y-[5.25rem] md:space-y-32`}>
-            <Timeline />
-            <Projects />
-          </div>
+        {/* The sheet laid over the frame. */}
+        <div className="sheet">
+          <Timeline />
+          <Projects />
         </div>
       </main>
 
-      <footer
-        className={`border-t border-white/10 bg-ink py-[1.375rem] text-sm font-medium text-mute md:py-[1.625rem] md:text-[1rem] ${gutter}`}
-      >
-        <div
-          className={`${column} flex flex-wrap justify-between gap-x-4 gap-y-2`}
-        >
-          <span>© 2026 ethan vo</span>
-          <span>built with react &amp; tailwind</span>
-        </div>
+      <footer className="wrap foot meta">
+        <span>© 2026 ethan vo</span>
+        <span>built with react &amp; tailwind</span>
       </footer>
     </div>
   );

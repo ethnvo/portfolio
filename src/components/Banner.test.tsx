@@ -48,20 +48,22 @@ const press = () =>
   fireEvent.click(screen.getByRole("button", { name: "download as png" }));
 
 describe("the banner", () => {
-  it("carries the site, the role and the teaser line", () => {
+  it("carries the name, the site, the role and what's happening now", () => {
     render(<Banner />);
     const banner = document.getElementById("banner");
-    const lines = Array.from(banner?.children ?? [], (el) => el.textContent);
+    const lines = Array.from(banner?.children ?? [], (el) => el.textContent)
+      .filter(Boolean);
     expect(lines).toEqual([
+      "i'm",
+      "ethan vo",
       "ethanvo.dev",
       "fullstack & mobile engineer",
-      "i'm",
-      "ethan",
+      "now · building onda",
     ]);
   });
 
-  // LinkedIn's cover size, and the same sky picture whichever theme the page is in.
-  it("is always 1584 by 396, sky with ink type", () => {
+  // LinkedIn's cover size, and the same mist picture whichever theme the page is in.
+  it("is always 1584 by 396, mist with ink type", () => {
     document.documentElement.dataset.theme = "dark";
     render(<Banner />);
     const banner = document.getElementById("banner") as HTMLElement;
@@ -69,8 +71,8 @@ describe("the banner", () => {
       "1584px",
       "396px",
     ]);
-    expect(banner.style.backgroundColor).toBe("rgb(142, 224, 240)");
-    expect(banner.style.color).toBe("rgb(8, 11, 9)");
+    expect(banner.style.backgroundColor).toBe("rgb(230, 237, 239)");
+    expect(banner.style.color).toBe("rgb(14, 18, 17)");
   });
 
   it("exports itself at double size as ethanvo-banner.png", async () => {

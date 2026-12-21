@@ -39,7 +39,7 @@ const work = [
   {
     title: "auther.",
     event: "VenusHacks 2025",
-    award: "🏆 1st · Best Female Empowerment",
+    award: "1st · Best Female Empowerment",
     stack: "React, Next.js, Typescript, Django, Python, TailwindCSS",
     link: "https://devpost.com/software/auther",
     picture: "/logos/auther500.png",
@@ -155,7 +155,9 @@ describe("the page", () => {
 
     roles.forEach((role, i) => {
       const row = within(rows[i]);
-      expect(row.getByText(role.when), role.title).toBeTruthy();
+      // Only a current role is marked "now"; the dates say when the rest were.
+      if (role.when === "now") expect(row.getByText("now"), role.title).toBeTruthy();
+      else expect(row.queryByText("now"), role.title).toBeNull();
       expect(text(rows[i]), role.title).toContain(role.meta);
       expect(text(rows[i]), role.title).toContain(role.says);
       const link = row.queryByRole("link");

@@ -4,7 +4,7 @@ import type { Theme } from "../theme";
 const Moon = () => (
   <svg
     viewBox="0 0 24 24"
-    className="h-[1.125rem] w-[1.125rem]"
+    className="h-4 w-4"
     aria-hidden="true"
   >
     <path
@@ -17,7 +17,7 @@ const Moon = () => (
 const Sun = () => (
   <svg
     viewBox="0 0 24 24"
-    className="h-[1.125rem] w-[1.125rem]"
+    className="h-4 w-4"
     aria-hidden="true"
   >
     <circle cx="12" cy="12" r="4.6" fill="currentColor" />
@@ -34,8 +34,7 @@ const Sun = () => (
 type Props = { theme: Theme; onToggle: () => void };
 
 // The `after:` disc widens the area that takes a tap without growing the
-// button. It is round because the button turns under the pointer: a square
-// one would swing its corners out from under it and flicker.
+// button.
 const ThemeToggle = ({ theme, onToggle }: Props) => {
   const next = theme === "dark" ? "light" : "dark";
 
@@ -45,7 +44,7 @@ const ThemeToggle = ({ theme, onToggle }: Props) => {
       onClick={onToggle}
       aria-label={`switch to ${next} mode`}
       title={`switch to ${next} mode`}
-      className="relative grid h-8 w-8 shrink-0 place-items-center rounded-full shadow-[inset_0_0_0_0.15625rem_currentColor] transition-transform duration-150 after:absolute after:-inset-2 after:rounded-full after:content-[''] hover:rotate-12 active:scale-90 motion-reduce:transition-none md:h-9 md:w-9"
+      className="relative grid h-8 w-8 shrink-0 place-items-center rounded-full shadow-[inset_0_0_0_0.0625rem_var(--btn-line)] transition-colors duration-150 after:absolute after:-inset-2 after:rounded-full after:content-[''] hover:shadow-[inset_0_0_0_0.0625rem_currentColor] motion-reduce:transition-none md:h-10 md:w-10"
     >
       {theme === "dark" ? <Sun /> : <Moon />}
     </button>

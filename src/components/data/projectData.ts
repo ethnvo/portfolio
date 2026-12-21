@@ -14,7 +14,7 @@ export const projects: Project[] = [
     logo: "/logos/auther500.png",
     link: "https://devpost.com/software/auther",
     event: "VenusHacks 2025",
-    award: "🏆 1st · Best Female Empowerment",
+    award: "1st · Best Female Empowerment",
     technologies: [
       "React",
       "Next.js",

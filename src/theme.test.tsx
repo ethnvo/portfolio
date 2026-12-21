@@ -40,7 +40,7 @@ function blockStorage() {
 function browserBar() {
   const meta = document.createElement("meta");
   meta.name = "theme-color";
-  meta.content = "#8EE0F0";
+  meta.content = "#E6EDEF";
   document.head.append(meta);
   return meta;
 }
@@ -101,11 +101,11 @@ describe("the theme switch", () => {
     const bar = browserBar();
     device(false);
     render(<App />);
-    expect(bar.content).toBe("#8EE0F0");
+    expect(bar.content).toBe("#E6EDEF");
     flip("dark");
-    expect(bar.content).toBe("#080B09");
+    expect(bar.content).toBe("#0E1211");
     flip("light");
-    expect(bar.content).toBe("#8EE0F0");
+    expect(bar.content).toBe("#E6EDEF");
   });
 
   it("keeps a saved light choice on a dark device", () => {
@@ -204,7 +204,7 @@ describe("the boot script in index.html", () => {
       const bar = browserBar();
       boot();
       expect(theme()).toBe(shows);
-      expect(bar.content).toBe(shows === "dark" ? "#080B09" : "#8EE0F0");
+      expect(bar.content).toBe(shows === "dark" ? "#0E1211" : "#E6EDEF");
       // and the app agrees once it is running, so nothing flips after load
       render(<App />);
       expect(theme()).toBe(shows);

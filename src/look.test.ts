@@ -28,8 +28,8 @@ const roles = (selector: string): Record<string, string> => {
 const light = roles(":root");
 const dark = roles(':root[data-theme="dark"]');
 
-const SKY = "#8ee0f0";
-const INK = "#080b09";
+const MIST = "#e6edef";
+const INK = "#0e1211";
 
 // Full size on a desktop screen read as zoomed in; three quarters is what
 // looked natural. One number on the root sets it, and it only reaches lengths
@@ -55,13 +55,14 @@ describe("the size of the page", () => {
     expect(fixed).toEqual([]);
   });
 
-  // What is left in pixels: the width where the layout changes, the focus
-  // ring, the least an underline may be, the hairline on the "now" pill, and
-  // the radius that means "fully round".
+  // What is left in pixels: the width where the layout changes, the
+  // hairlines (rules, borders, underlines, the timeline rail and its nodes),
+  // the focus ring and its gap, and the radius that means "fully round".
   it("reaches every length in the stylesheet, bar the lines that must stay sharp", () => {
     const fixed = new Set(rules.match(/[\d.]+px/g));
     expect([...fixed].sort()).toEqual([
       "1.5px",
+      "1px",
       "2px",
       "3px",
       "768px",
@@ -71,27 +72,30 @@ describe("the size of the page", () => {
 });
 
 describe("the colours", () => {
-  // A step from the opening into the page under it read as a glitch.
+  // The page is two layers: the frame, and a sheet of paper laid over it.
+  // One flat colour from top to bottom read as unfinished.
   it.each([
     ["light", light],
     ["dark", dark],
-  ])("%s mode is one flat colour from the top of the page to the footer", (_mode, theme) => {
+  ])("%s mode lays the sheet on a frame of another colour", (_mode, theme) => {
     expect(theme.frame).toBeTruthy();
-    expect(theme.calm).toBe(theme.frame);
+    expect(theme.calm).toBeTruthy();
+    expect(theme.calm).not.toBe(theme.frame);
   });
 
-  it("light mode is the teaser's sky, and dark mode is ink, not a darker sky", () => {
-    expect(light.frame).toBe(SKY);
+  it("light mode is a pale mist, not the old bright sky, and dark mode is ink", () => {
+    expect(light.frame).toBe(MIST);
     expect(dark.frame).toBe(INK);
+    expect(rules).not.toContain("#8ee0f0");
   });
 
-  // The artwork is sky. Laid on a sky page its edges cannot be seen.
+  // The artwork is mist. Laid on a mist page its edges cannot be seen.
   it("the banner tool lays the artwork on a ground of another colour", () => {
     expect(components["./components/Banner.tsx"]).toContain("bg-bench");
     expect(tailwind).toContain('bench: "var(--bench)"');
     for (const theme of [light, dark]) {
       expect(theme.bench).toBeTruthy();
-      expect(theme.bench).not.toBe(SKY);
+      expect(theme.bench).not.toBe(MIST);
     }
   });
 });

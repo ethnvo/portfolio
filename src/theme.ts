@@ -6,7 +6,7 @@ const STORAGE_KEY = "theme";
 const DEVICE_DARK = "(prefers-color-scheme: dark)";
 
 // The colour behind the top of the page, for the phone's browser bar.
-const FRAME: Record<Theme, string> = { light: "#8EE0F0", dark: "#080B09" };
+const FRAME: Record<Theme, string> = { light: "#E6EDEF", dark: "#0E1211" };
 
 const isTheme = (value: string | null): value is Theme =>
   value === "light" || value === "dark";

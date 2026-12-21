@@ -2,14 +2,14 @@ import { useState } from "react";
 import { getFontEmbedCSS, toPng } from "html-to-image";
 import download from "downloadjs";
 
-// The picture itself never changes: LinkedIn's cover size, the teaser's sky
+// The picture itself never changes: LinkedIn's cover size, the site's mist
 // and ink. These are set on the element, not through the theme, so the
 // banner comes out the same from the light page and the dark one.
 const ARTWORK = {
   width: 1584,
   height: 396,
-  backgroundColor: "#8EE0F0",
-  color: "#080B09",
+  backgroundColor: "#E6EDEF",
+  color: "#0E1211",
 };
 
 // The font file inside the Allo rule the image library is about to draw
@@ -30,9 +30,10 @@ const isWorkingFont = (file: string) =>
   );
 
 // Hidden LinkedIn banner generator. Reachable at /#banner.
-// Draws the cover in the onda teaser look (flat sky frame, a small "i'm"
-// over one huge word) and exports it as a PNG at double size.
-// The bottom-left stays clear: that is where the profile photo overlaps.
+// Draws the cover in the site's look (the name on the mist frame, a sheet of
+// paper rising from the bottom with the role and what's happening now) and
+// exports it as a PNG at double size. The words stay between x 520 and 1500:
+// the profile photo covers the bottom-left, and phones crop both sides.
 const Banner = () => {
   const [problem, setProblem] = useState<string | null>(null);
 
@@ -78,19 +79,29 @@ const Banner = () => {
         <div
           id="banner"
           style={ARTWORK}
-          className="relative mx-auto shrink-0 overflow-hidden whitespace-nowrap font-bold leading-none"
+          className="relative mx-auto shrink-0 overflow-hidden whitespace-nowrap leading-none"
         >
-          <span className="absolute left-[64px] top-[50px] text-[34px] tracking-[-0.02em]">
-            ethanvo.dev
-          </span>
-          <span className="absolute left-[64px] top-[93px] text-[25px] tracking-[-0.01em] text-ink/[.66]">
-            fullstack &amp; mobile engineer
-          </span>
-          <span className="absolute left-[604px] top-[66px] text-[50px] tracking-[-0.02em]">
+          <span className="absolute left-[532px] top-[30px] text-[26px] font-medium tracking-[-0.01em] text-[#55605F]">
             i&apos;m
           </span>
-          <span className="absolute right-[70px] top-[-7px] text-[392px] tracking-[-0.05em]">
-            ethan
+          <span className="absolute left-[524px] top-[52px] text-[120px] font-semibold tracking-[-0.05em]">
+            ethan vo
+          </span>
+          <span className="absolute right-[88px] top-[56px] text-[24px] font-medium text-[#55605F]">
+            ethanvo.dev
+          </span>
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-[40px] top-[226px] h-[260px] rounded-[28px] bg-[#FCFCFB] shadow-[0_0_0_1px_rgba(14,18,17,0.06),0_-14px_36px_-22px_rgba(14,18,17,0.22)]"
+          />
+          <span className="absolute left-[520px] right-[88px] top-[262px] border-b border-[rgba(14,18,17,0.12)] pb-[20px] text-[38px] font-medium tracking-[-0.02em]">
+            fullstack &amp; mobile engineer
+          </span>
+          <span className="absolute left-[520px] top-[338px] flex items-center gap-[14px] text-[24px] font-normal">
+            <i className="block h-[14px] w-[14px] rounded-full border-2 border-[#0E1211] bg-[#00E676] shadow-[0_0_0_5px_rgba(0,230,118,0.22)]" />
+            <span>
+              now · <b className="font-semibold">building onda</b>
+            </span>
           </span>
         </div>
       </div>
