@@ -54,8 +54,8 @@ function Site({ theme, onToggleTheme }: SiteProps) {
       </main>
 
       <footer className="wrap foot meta">
-        <span>© 2026 ethan vo</span>
-        <span>built with react &amp; tailwind</span>
+        <span>© 2027 Ethan Vo</span>
+        <span>built with React &amp; Tailwind</span>
       </footer>
     </div>
   );

@@ -150,7 +150,6 @@ html {
     letter-spacing: 0.02em;
     color: var(--soft);
     font-variant-numeric: tabular-nums;
-    text-transform: lowercase;
   }
 
   /* The nav: one plain row on the frame. */

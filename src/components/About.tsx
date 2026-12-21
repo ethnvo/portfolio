@@ -33,14 +33,14 @@ const About = () => (
         </a>
         <div className="links">
           <a href="https://github.com/ethnvo/" className="link" {...newTab}>
-            github
+            GitHub
           </a>
           <a
             href="https://www.linkedin.com/in/ethnvo/"
             className="link"
             {...newTab}
           >
-            linkedin
+            LinkedIn
           </a>
         </div>
       </div>

@@ -7,29 +7,29 @@ import App from "./App";
 const roles = [
   {
     when: "now",
-    title: "founder @ onda",
-    meta: "March 2026 – Current · Irvine, CA",
+    title: "Founder at onda",
+    meta: "Mar 2026 – Present · Irvine, CA",
     link: null,
     says: "Leading a 9-person team building onda, an app for finding and joining spontaneous meetups nearby.",
   },
   {
     when: "2026",
-    title: "sde intern @ amazon music",
-    meta: "Sept 2026 – Dec 2026 · Culver City, CA",
+    title: "SDE Intern at Amazon Music",
+    meta: "Sep 2026 – Dec 2026 · Culver City, CA",
     link: "https://music.amazon.com/",
     says: "Built a new data service for podcasts, and an AI agent that works with other internal services.",
   },
   {
     when: "2026",
-    title: "swe intern @ equus compute solutions",
-    meta: "June 2026 – Sept 2026 · Industry, CA",
+    title: "SWE Intern at Equus Compute Solutions",
+    meta: "Jun 2026 – Sep 2026 · Industry, CA",
     link: null,
     says: "Built a fault-tolerant pipeline for hardware test logs, running across thousands of machines.",
   },
   {
     when: "2025",
-    title: "swe intern @ koderAI",
-    meta: "June 2025 – Sept 2025 · Irvine, CA",
+    title: "SWE Intern at koderAI",
+    meta: "Jun 2025 – Sep 2025 · Irvine, CA",
     link: "https://koder.com/",
     says: "Built backend services for AI logging and prompt workflows, and an automated Android build pipeline.",
   },
@@ -131,8 +131,8 @@ describe("the page", () => {
     const ways = {
       "explore my cv": "/Ethan Vo Resume F.pdf",
       "contact me": "https://mail.google.com/mail/?view=cm&fs=1&to=ekvo@uci.edu",
-      github: "https://github.com/ethnvo/",
-      linkedin: "https://www.linkedin.com/in/ethnvo/",
+      GitHub: "https://github.com/ethnvo/",
+      LinkedIn: "https://www.linkedin.com/in/ethnvo/",
     };
     for (const [name, href] of Object.entries(ways)) {
       const link = screen.getByRole("link", { name });
@@ -207,7 +207,7 @@ describe("the page", () => {
     ).toEqual(["timeline", "projects"]);
     const footer = screen.getByRole("contentinfo");
     expect(main.nextElementSibling).toBe(footer);
-    expect(text(footer)).toContain("© 2026 ethan vo");
+    expect(text(footer)).toContain("© 2027 Ethan Vo");
     expect(document.querySelector("form, input, textarea")).toBeNull();
     expect(screen.queryByRole("textbox")).toBeNull();
     expect(document.body.textContent).not.toMatch(/i'm down/i);
