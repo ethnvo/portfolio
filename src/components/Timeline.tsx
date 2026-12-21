@@ -76,7 +76,6 @@ const Timeline = ({ today = new Date() }: { today?: Date }) => {
         <div className="tl-yr tl-head" aria-hidden="true">
           <span />
           <div className="tl-r">
-            <span />
             <div className="tl-cells tl-mon">
               {MONTHS.map((m, i) => (
                 <span key={i}>{m[0]}</span>
@@ -95,7 +94,6 @@ const Timeline = ({ today = new Date() }: { today?: Date }) => {
                   const shown = new Set<string>();
                   return (
                     <div key={lane} className="tl-r">
-                      <span className="tl-rn">{lane}</span>
                       <div className="tl-cells">
                         {range(0, 11)
                           .filter((m) => at(year, m) >= first && at(year, m) <= last)

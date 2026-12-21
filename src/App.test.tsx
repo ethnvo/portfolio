@@ -191,19 +191,19 @@ describe("the page", () => {
     }
   });
 
-  it("draws a month grid: school every year, building and work only when there was any", () => {
+  it("draws a month grid: a school row every year, building and work rows only when there was any", () => {
     render(<App />);
     const grid = screen.getByRole("group", { name: "timeline by month" });
     const years = [...grid.querySelectorAll(".tl-yr:not(.tl-head)")].map((yr) => [
       yr.querySelector(".tl-yr-n")!.textContent,
-      [...yr.querySelectorAll(".tl-rn")].map((rn) => rn.textContent),
+      yr.querySelectorAll(".tl-r").length,
     ]);
     expect(years).toEqual([
-      ["2023", ["school"]],
-      ["2024", ["school"]],
-      ["2025", ["school", "building", "work"]],
-      ["2026", ["school", "building", "work"]],
-      ["2027", ["school"]],
+      ["2023", 1],
+      ["2024", 1],
+      ["2025", 3],
+      ["2026", 3],
+      ["2027", 1],
     ]);
     // No squares before school started or after it ends.
     const first = grid.querySelectorAll(".tl-yr:not(.tl-head)")[0];
