@@ -203,13 +203,16 @@ describe("the page", () => {
       ["2024", 1],
       ["2025", 3],
       ["2026", 3],
-      ["2027", 1],
+      ["2027", 2],
     ]);
     // No squares before school started or after it ends.
     const first = grid.querySelectorAll(".tl-yr:not(.tl-head)")[0];
     expect(first.querySelectorAll(".sq-e")).toHaveLength(4);
     const lastYear = grid.querySelectorAll(".tl-yr:not(.tl-head)")[4];
-    expect(lastYear.querySelectorAll(".sq-e")).toHaveLength(6);
+    expect(lastYear.querySelectorAll(".sq-e")).toHaveLength(12);
+    // onda runs on to graduation, drawn ahead of today in outline.
+    const onda = within(lastYear as HTMLElement).getByRole("button", { name: /^Founder at onda/ });
+    expect(onda.querySelectorAll(".sq.ahead")).toHaveLength(6);
   });
 
   it("shows each logo once, on the first square of its entry", () => {

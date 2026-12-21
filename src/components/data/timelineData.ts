@@ -63,7 +63,11 @@ export const timelineData: timeline[] = [
     tint: "#ffd1e5",
     active: true,
     is_exp: null,
-    runs: [{ year: 2026, lane: "building", from: 2, to: "now" }],
+    // Planned through graduation, June 2027; months still ahead are outlined.
+    runs: [
+      { year: 2026, lane: "building", from: 2, to: 11 },
+      { year: 2027, lane: "building", from: 0, to: 5 },
+    ],
   },
   {
     id: "koder",
