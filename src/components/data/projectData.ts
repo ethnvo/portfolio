@@ -5,7 +5,7 @@ export type Project = {
   description: string;
   event?: string; // where it was built + year
   award?: string; // placement, if any
-  technologies: string[];
+  technologies: string[]; // kept for reference; the site does not show it
 };
 
 export const projects: Project[] = [
@@ -24,7 +24,7 @@ export const projects: Project[] = [
       "TailwindCSS",
     ],
     description:
-      "Puts women-led research front and center with an intuitive platform surfacing verified female authors and amplifying often-overlooked voices.",
+      "A platform that puts women-led research front and center and amplifies often-overlooked voices.",
   },
   {
     title: "AWSpeak",
@@ -42,7 +42,7 @@ export const projects: Project[] = [
       "TailwindCSS",
     ],
     description:
-      "AI-powered mock interviews modeled on Amazon's leadership principles. Voice-driven sessions tailored to a job description, with detailed feedback and downloadable transcripts.",
+      "AI mock interviews tailored to a job description, with voice-driven sessions and detailed feedback.",
   },
   {
     title: "Plus1 (Flutter MVP)",
@@ -51,7 +51,7 @@ export const projects: Project[] = [
     event: "LAHacks 2025",
     technologies: ["Flutter", "Dart", "Google Firebase"],
     description:
-      "The original LAHacks MVP: students find or create real-time meetups like study sessions or lunch hangouts. Low-commitment, low-friction, instant connection.",
+      "The original MVP of onda: find or start real-time meetups, like study sessions or lunch hangouts.",
   },
   {
     title: "AutoFeeder",
@@ -60,6 +60,6 @@ export const projects: Project[] = [
     event: "BitHacks 2025",
     technologies: ["ESP-32", "C/C++"],
     description:
-      "An automatic pet feeder prototyped on ESP-32 (C/C++) with real-time hardware control and a simple timed-feeding UI, built under tight hackathon constraints.",
+      "An automatic pet feeder with real-time hardware control and a simple feeding schedule.",
   },
 ];

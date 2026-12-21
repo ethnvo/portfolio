@@ -20,7 +20,7 @@ export const timelineData: timeline[] = [
     location: "Irvine, CA",
     date: "March 2026 - Current",
     description:
-      "Leading a 9-person team building onda (the rebuild of Plus1): a React Native + Expo app for real-time, map-based discovery and coordination of spontaneous meetups.",
+      "Leading a 9-person team building onda, an app for finding and joining spontaneous meetups nearby.",
     logo: "/logos/onda-icon.svg",
     is_exp: null,
   },
@@ -31,7 +31,7 @@ export const timelineData: timeline[] = [
     location: "Culver City, CA",
     date: "Sept 2026 - Dec 2026",
     description:
-      "Built a new data service for reading podcast listener state, and an AI agent with its own MCP server, integrated with other internal services.",
+      "Built a new data service for podcasts, and an AI agent that works with other internal services.",
     logo: "/logos/amazon-music.png",
     is_exp: "https://www.amazon.jobs/",
   },
@@ -42,7 +42,7 @@ export const timelineData: timeline[] = [
     location: "Industry, CA",
     date: "June 2026 - Sept 2026",
     description:
-      "Built a crash-safe concurrent Go pipeline (worker-pool / single-writer) normalizing hardware logs to JSON Lines across 3 formats at 5000+ machine scale. Shipped 6 benchmarks with Prometheus thermal monitoring into a RabbitMQ pass/fail pipeline.",
+      "Built a fault-tolerant pipeline for hardware test logs, running across thousands of machines.",
     logo: "/logos/equus.jpeg",
     is_exp: null,
   },
@@ -53,7 +53,7 @@ export const timelineData: timeline[] = [
     location: "Irvine, CA",
     date: "June 2025 - Sept 2025",
     description:
-      "Built a C#/.NET LLM logging API on Azure Cosmos DB and a Dockerized Android build pipeline on Azure queues. Added Azure Functions + Semantic Kernel for prompt workflows and metadata extraction.",
+      "Built backend services for AI logging and prompt workflows, and an automated Android build pipeline.",
     logo: "/logos/koderAI.png",
     is_exp: "https://koder.com/",
   },

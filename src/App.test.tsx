@@ -10,28 +10,28 @@ const roles = [
     title: "founder @ onda",
     meta: "March 2026 – Current · Irvine, CA",
     link: null,
-    says: "Leading a 9-person team building onda (the rebuild of Plus1): a React Native + Expo app for real-time, map-based discovery and coordination of spontaneous meetups.",
+    says: "Leading a 9-person team building onda, an app for finding and joining spontaneous meetups nearby.",
   },
   {
     when: "2026",
     title: "sde intern @ amazon music",
     meta: "Sept 2026 – Dec 2026 · Culver City, CA",
     link: "https://www.amazon.jobs/",
-    says: "Built a new data service for reading podcast listener state, and an AI agent with its own MCP server, integrated with other internal services.",
+    says: "Built a new data service for podcasts, and an AI agent that works with other internal services.",
   },
   {
     when: "2026",
     title: "swe intern @ equus compute solutions",
     meta: "June 2026 – Sept 2026 · Industry, CA",
     link: null,
-    says: "Built a crash-safe concurrent Go pipeline (worker-pool / single-writer) normalizing hardware logs to JSON Lines across 3 formats at 5000+ machine scale. Shipped 6 benchmarks with Prometheus thermal monitoring into a RabbitMQ pass/fail pipeline.",
+    says: "Built a fault-tolerant pipeline for hardware test logs, running across thousands of machines.",
   },
   {
     when: "2025",
     title: "swe intern @ koderAI",
     meta: "June 2025 – Sept 2025 · Irvine, CA",
     link: "https://koder.com/",
-    says: "Built a C#/.NET LLM logging API on Azure Cosmos DB and a Dockerized Android build pipeline on Azure queues. Added Azure Functions + Semantic Kernel for prompt workflows and metadata extraction.",
+    says: "Built backend services for AI logging and prompt workflows, and an automated Android build pipeline.",
   },
 ];
 
@@ -43,7 +43,7 @@ const work = [
     stack: "React, Next.js, Typescript, Django, Python, TailwindCSS",
     link: "https://devpost.com/software/auther",
     picture: "/logos/auther500.png",
-    says: "Puts women-led research front and center with an intuitive platform surfacing verified female authors and amplifying often-overlooked voices.",
+    says: "A platform that puts women-led research front and center and amplifies often-overlooked voices.",
   },
   {
     title: "AWSpeak",
@@ -52,7 +52,7 @@ const work = [
     stack: "React, Next.js, Typescript, Flask, Amazon Web Services, Python, TailwindCSS",
     link: "https://devpost.com/software/awspeak",
     picture: "/logos/awspeak.jpeg",
-    says: "AI-powered mock interviews modeled on Amazon's leadership principles. Voice-driven sessions tailored to a job description, with detailed feedback and downloadable transcripts.",
+    says: "AI mock interviews tailored to a job description, with voice-driven sessions and detailed feedback.",
   },
   {
     title: "Plus1 (Flutter MVP)",
@@ -61,7 +61,7 @@ const work = [
     stack: "Flutter, Dart, Google Firebase",
     link: "https://devpost.com/software/plus1-ypledt",
     picture: "/logos/plus1.svg",
-    says: "The original LAHacks MVP: students find or create real-time meetups like study sessions or lunch hangouts. Low-commitment, low-friction, instant connection.",
+    says: "The original MVP of onda: find or start real-time meetups, like study sessions or lunch hangouts.",
   },
   {
     title: "AutoFeeder",
@@ -70,7 +70,7 @@ const work = [
     stack: "ESP-32, C/C++",
     link: null,
     picture: "/logos/bithacks.png",
-    says: "An automatic pet feeder prototyped on ESP-32 (C/C++) with real-time hardware control and a simple timed-feeding UI, built under tight hackathon constraints.",
+    says: "An automatic pet feeder with real-time hardware control and a simple feeding schedule.",
   },
 ];
 
@@ -169,7 +169,7 @@ describe("the page", () => {
     });
   });
 
-  it("shows every project with its picture, event, award, stack and write-up", () => {
+  it("shows every project with its picture, event, award and write-up, and no tech stack", () => {
     render(<App />);
     const tiles = within(
       screen.getByRole("list", { name: "projects" })
@@ -182,7 +182,7 @@ describe("the page", () => {
       const tile = text(tiles[i]);
       expect(tile, project.title).toContain(project.event);
       expect(tile, project.title).toContain(project.says);
-      expect(tile, project.title).toContain(project.stack);
+      expect(tile, project.title).not.toContain(project.stack);
       if (project.award) expect(tile).toContain(project.award);
       else expect(tiles[i].querySelector(".award")).toBeNull();
       expect(tiles[i].querySelector("img")?.getAttribute("src")).toBe(

@@ -25,10 +25,7 @@ const Projects = () => (
               )}
             </h3>
             <img src={project.logo} alt="" className="row-pic" />
-            <div className="row-text">
-              <p className="text-pretty">{project.description}</p>
-              <p className="meta">{project.technologies.join(", ")}</p>
-            </div>
+            <p className="row-text text-pretty">{project.description}</p>
           </div>
         </li>
       ))}
